@@ -29,8 +29,8 @@
      * Set each to its YouTube id (the part after watch?v= or shorts/); with only one set, it
      * plays everywhere. Until then the placeholder shows, in the matching shape.
      */
-    const YOUTUBE_WIDE = ''; // 16:9
-    const YOUTUBE_TALL = ''; // 9:16
+    const YOUTUBE_WIDE = 'IIH6RKoy40A'; // 16:9
+    const YOUTUBE_TALL = 'W12OhbL1ODk'; // 9:16
 
     /*
      * Where each store's button goes. Set `live: true` once that store's listing is published.
@@ -39,8 +39,8 @@
      */
     const STORES = {
       ios: {
-        url: 'https://apps.apple.com/app/id6831973641',
-        live: false,
+        url: 'https://apps.apple.com/us/app/gamigami-origami/id6831973641',
+        live: true,
         beta: '', // e.g. 'https://testflight.apple.com/join/XXXXXXXX'
       },
       android: {
@@ -346,9 +346,10 @@
       if (id === platform) a.classList.add('yours');
     }
     // Once a store is live, the banner says so instead of "Coming soon".
-    if (STORES.ios.live && STORES.android.live) {
-      document.querySelector('.banner p').textContent = 'Free on iPhone, iPad and Android.';
-    }
+    const bannerLine = document.querySelector('.banner p');
+    if (STORES.ios.live && STORES.android.live) bannerLine.textContent = 'Free on iPhone, iPad and Android.';
+    else if (STORES.ios.live) bannerLine.textContent = 'Free on iPhone and iPad. Coming soon to Android.';
+    else if (STORES.android.live) bannerLine.textContent = 'Free on Android. Coming soon to iPhone and iPad.';
   </script>
 </body>
 </html>

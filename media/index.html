@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Media · GamiGami Origami</title>
+  <!-- Press kit: shared by link only (nothing on the site links here), so keep it out of search. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#fff6ee" />
+  <link rel="icon" href="../icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    :root { --display: "Baloo 2", system-ui, sans-serif; --wide: 1120px; }
+    h1, h2, h3, .tab { font-family: var(--display); }
+    .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 16px; }
+
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 800 1.15rem/1 var(--display); }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 2px 8px rgba(80, 40, 120, 0.25); }
+    .home { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 2px solid var(--line); }
+    .home:hover { border-color: var(--accent); }
+
+    .head { text-align: center; padding: 24px 0 8px; }
+    .head h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0; }
+    .head p { color: var(--soft); max-width: 36em; margin: 6px auto 0; }
+
+    section { padding-top: clamp(36px, 6vw, 64px); }
+    section > h2 { text-align: center; font-size: clamp(1.5rem, 4.5vw, 2rem); margin: 0 0 6px; }
+    .note { text-align: center; color: var(--soft); font-size: 0.95rem; margin: 0 auto; max-width: 40em; }
+
+    /* Tabs: a row of pills; the picked one is filled. */
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 6px; }
+    .tab {
+      font-size: 1rem; font-weight: 700; line-height: 1.15; cursor: pointer;
+      padding: 8px 16px; border-radius: 999px; color: var(--ink);
+      background: var(--card); border: 2px solid var(--line);
+    }
+    .tab small { display: block; font: 600 0.75rem/1.2 system-ui, sans-serif; color: var(--soft); }
+    .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tab[aria-selected="true"] small { color: #fff; opacity: 0.9; }
+    .tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .actions { display: flex; justify-content: center; margin: 14px 0 0; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700;
+      padding: 9px 18px; border-radius: 14px; background: #1d1626; color: #fff;
+    }
+    .btn:hover { background: #3b2554; }
+
+    /* Screenshots: six across on a wide screen, three or two on narrower ones. */
+    .shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 22px; }
+    @media (max-width: 960px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+    .shot { margin: 0; text-align: center; }
+    .shot a.pic { display: block; }
+    .shot img {
+      display: block; width: 100%; height: auto; border-radius: 14px; background: var(--card);
+      border: 2px solid var(--line); box-shadow: 0 10px 24px rgba(80, 40, 120, 0.14);
+    }
+    .shot figcaption { font-size: 0.85rem; line-height: 1.35; margin-top: 8px; color: var(--soft); }
+    .shot figcaption b { display: block; color: var(--ink); font-size: 0.95rem; }
+    .shot figcaption a { font-weight: 700; }
+
+    /* Videos: two across (16:9) or four across (vertical). */
+    .videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 22px; }
+    .videos.tall { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    @media (max-width: 760px) { .videos { grid-template-columns: 1fr; } .videos.tall { grid-template-columns: repeat(2, 1fr); } }
+    .vid { margin: 0; }
+    .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #1d1626; border: 2px solid var(--line); }
+    .tall .frame { aspect-ratio: 9 / 16; }
+    .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .vid figcaption { margin-top: 8px; line-height: 1.35; }
+    .vid figcaption b { display: block; font: 700 1.05rem/1.25 var(--display); }
+    .vid figcaption a { font-size: 0.85rem; word-break: break-all; }
+
+    footer { margin-top: clamp(48px, 8vw, 80px); border-top: 2px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; padding-bottom: 36px; color: var(--soft); font-size: 0.9rem; }
+    footer a { color: var(--soft); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <a class="brand" href="../"><img src="../icon.png" alt="" width="40" height="40" />GamiGami Origami</a>
+      <a class="home" href="../">← Main page</a>
+    </header>
+
+    <div class="head">
+      <h1>Media &amp; press kit</h1>
+      <p>Screenshots and videos of GamiGami Origami (がみがみ折り紙), free to use in coverage and reviews of the game.</p>
+    </div>
+
+    <section id="screenshots">
+      <h2>Screenshots</h2>
+      <p class="note">Captured from the game. Pick a size; tap a picture for the full-resolution PNG.</p>
+      <div class="tabs" role="tablist" id="shot-tabs"></div>
+      <div class="actions"><a class="btn" id="zip" download>⤓ Download all six (ZIP)</a></div>
+      <div class="shots" id="shots"></div>
+    </section>
+
+    <section id="videos">
+      <h2>Videos</h2>
+      <p class="note">On YouTube, each in widescreen and vertical (Shorts).</p>
+      <div class="tabs" role="tablist" id="video-tabs"></div>
+      <div class="videos" id="video-list"></div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>Press contact: <a href="mailto:gamigamiorigamigame@gmail.com">gamigamiorigamigame@gmail.com</a></span>
+      <a href="../">gamigamiorigami.github.io</a>
+    </div>
+  </footer>
+
+  <script>
+    // Each size is a folder here: <id>/NN-<scene>.png (full size) + <id>/preview/NN-<scene>.jpg.
+    const SIZES = [
+      { id: 'ipad', name: 'iPad', size: '2064 × 2752' },
+      { id: 'iphone', name: 'iPhone', size: '1320 × 2868' },
+      { id: 'duo', name: 'iPhone Duo', size: '2007 × 2853' },
+      { id: 'tablet', name: 'Android tablet', size: '1620 × 2880' },
+      { id: 'android', name: 'Android phone', size: '1080 × 2160' },
+    ];
+    const SHOTS = [
+      { file: '01-fold', title: 'Fold step by step', text: 'A paper crane mid-fold in cherry-blossom paper.' },
+      { file: '02-finale', title: 'Watch it come alive', text: 'A finished swan puffed up into 3D.' },
+      { file: '03-bunny', title: 'Wear your folds', text: 'Kami in a folded rabbit mask.' },
+      { file: '04-map', title: 'A pop-up storybook', text: 'The world map at Blossom Meadow.' },
+      { file: '05-playground', title: 'Fill your Playground', text: 'Ori and Kami among their folded models.' },
+      { file: '06-catalog', title: 'Collect papers', text: 'The Paper Catalog.' },
+    ];
+    const VIDEOS = [
+      { title: 'Release Trailer', wide: 'IIH6RKoy40A', tall: 'W12OhbL1ODk' },
+      { title: "Let's make a Peacock", wide: 'xtz5vlhGaWk', tall: '5RF8RhqtbBY' },
+      { title: "Let's make a Furry Fish", wide: '6lOckuuG7q4', tall: 'gJvmoLbXs-0' },
+      { title: "Let's make a Translucent Frog", wide: 'zJ2TUUS2Vb0', tall: '1Z5hAgANf4Y' },
+    ];
+    const SHAPES = [
+      { id: 'wide', name: 'Widescreen', size: '16:9' },
+      { id: 'tall', name: 'Vertical', size: '9:16 · Shorts' },
+    ];
+
+    function el(tag, props = {}, ...kids) {
+      const n = Object.assign(document.createElement(tag), props);
+      n.append(...kids);
+      return n;
+    }
+
+    // A tab row: one pill per option; picking one calls show(id). Arrow keys move along the row.
+    function tabs(row, options, picked, show) {
+      const buttons = options.map((o) => {
+        const b = el('button', { type: 'button', className: 'tab', role: 'tab' }, o.name, el('small', {}, o.size));
+        b.addEventListener('click', () => pick(o.id));
+        row.append(b);
+        return b;
+      });
+      row.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        const i = buttons.indexOf(document.activeElement);
+        if (i < 0) return;
+        const next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        next.click();
+      });
+      function pick(id) {
+        options.forEach((o, i) => buttons[i].setAttribute('aria-selected', String(o.id === id)));
+        show(id);
+      }
+      pick(picked);
+    }
+
+    const shotList = document.getElementById('shots');
+    const zip = document.getElementById('zip');
+    tabs(document.getElementById('shot-tabs'), SIZES, 'ipad', (id) => {
+      const size = SIZES.find((s) => s.id === id);
+      zip.href = `gamigami-origami-screenshots-${id}.zip`;
+      zip.textContent = `⤓ Download all six, ${size.name} (ZIP)`;
+      shotList.replaceChildren(...SHOTS.map((s) => {
+        const full = `${id}/${s.file}.png`;
+        const [w, h] = size.size.split(' × ');
+        return el('figure', { className: 'shot' },
+          el('a', { className: 'pic', href: full, target: '_blank', rel: 'noopener' },
+            el('img', { src: `${id}/preview/${s.file}.jpg`, alt: `${s.title}: ${s.text}`, width: 720, height: Math.round(720 * h / w), loading: 'lazy' })),
+          el('figcaption', {}, el('b', {}, s.title), s.text + ' ', el('a', { href: full, download: `gamigami-origami-${id}-${s.file}.png` }, 'PNG')));
+      }));
+    });
+
+    const videoList = document.getElementById('video-list');
+    tabs(document.getElementById('video-tabs'), SHAPES, 'wide', (shape) => {
+      videoList.classList.toggle('tall', shape === 'tall');
+      videoList.replaceChildren(...VIDEOS.map((v) => {
+        const id = v[shape];
+        const url = shape === 'tall' ? `https://youtube.com/shorts/${id}` : `https://youtu.be/${id}`;
+        const frame = el('iframe', {
+          src: `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`,
+          title: v.title, loading: 'lazy', allowFullscreen: true,
+        });
+        frame.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        return el('figure', { className: 'vid' },
+          el('div', { className: 'frame' }, frame),
+          el('figcaption', {}, el('b', {}, v.title), el('a', { href: url, target: '_blank', rel: 'noopener' }, url.replace('https://', ''))));
+      }));
+    });
+  </script>
+</body>
+</html>

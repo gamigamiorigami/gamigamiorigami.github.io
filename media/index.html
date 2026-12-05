@@ -54,6 +54,10 @@
     .shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 22px; }
     @media (max-width: 960px) { .shots { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 560px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+    /* Landscape sets: three across, two on narrower screens, one on a phone. */
+    .shots.land { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 960px) { .shots.land { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .shots.land { grid-template-columns: 1fr; } }
     .shot { margin: 0; text-align: center; }
     .shot a.pic { display: block; }
     .shot img {
@@ -122,6 +126,8 @@
       { id: 'ipad', name: 'iPad', size: '2064 × 2752' },
       { id: 'iphone', name: 'iPhone', size: '1320 × 2868' },
       { id: 'duo', name: 'iPhone Duo', size: '2007 × 2853' },
+      { id: 'wide', name: 'Landscape 16:9', size: '1920 × 1080', land: true },
+      { id: 'iphonewide', name: 'iPhone landscape', size: '2868 × 1320', land: true },
       { id: 'tablet', name: 'Android tablet', size: '1620 × 2880' },
       { id: 'android', name: 'Android phone', size: '1080 × 2160' },
     ];
@@ -178,6 +184,7 @@
     const zip = document.getElementById('zip');
     tabs(document.getElementById('shot-tabs'), SIZES, 'ipad', (id) => {
       const size = SIZES.find((s) => s.id === id);
+      shotList.classList.toggle('land', !!size.land);
       zip.href = `gamigami-origami-screenshots-${id}.zip`;
       zip.textContent = `⤓ Download all six, ${size.name} (ZIP)`;
       shotList.replaceChildren(...SHOTS.map((s) => {
@@ -185,7 +192,7 @@
         const [w, h] = size.size.split(' × ');
         return el('figure', { className: 'shot' },
           el('a', { className: 'pic', href: full, target: '_blank', rel: 'noopener' },
-            el('img', { src: `${id}/preview/${s.file}.jpg`, alt: `${s.title}: ${s.text}`, width: 720, height: Math.round(720 * h / w), loading: 'lazy' })),
+            el('img', { src: `${id}/preview/${s.file}.jpg`, alt: `${s.title}: ${s.text}`, width: size.land ? 1200 : 720, height: Math.round((size.land ? 1200 : 720) * h / w), loading: 'lazy' })),
           el('figcaption', {}, el('b', {}, s.title), s.text + ' ', el('a', { href: full, download: `gamigami-origami-${id}-${s.file}.png` }, 'PNG')));
       }));
     });

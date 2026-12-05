@@ -39,7 +39,9 @@
      */
     const STORES = {
       ios: {
-        url: 'https://apps.apple.com/us/app/gamigami-origami/id6831973641',
+        // App Store Connect campaign link (Analytics › Acquisition › Campaigns): installs from these
+        // buttons show up under the campaign "GamiGami Website".
+        url: 'https://apps.apple.com/app/apple-store/id6831973641?pt=248925&ct=GamiGami%20Website&mt=8',
         live: true,
         beta: '', // e.g. 'https://testflight.apple.com/join/XXXXXXXX'
       },
@@ -50,14 +52,6 @@
         beta: '', // e.g. 'https://play.google.com/apps/testing/com.tomoliphant.gamigamiorigami'
       },
     };
-
-    /*
-     * App Store campaign link: with the team's provider token (App Store Connect › Analytics ›
-     * Acquisition › Campaigns › Generate campaign link, the number after pt=), installs from these
-     * buttons show up under the campaign "website". Empty = the plain link.
-     */
-    const APPLE_PROVIDER_TOKEN = '';
-    if (APPLE_PROVIDER_TOKEN) STORES.ios.url += `?pt=${APPLE_PROVIDER_TOKEN}&ct=website&mt=8`;
 
     const ua = navigator.userAgent;
     // iPadOS reports itself as a Mac: tell them apart by touch.

@@ -44,11 +44,20 @@
         beta: '', // e.g. 'https://testflight.apple.com/join/XXXXXXXX'
       },
       android: {
-        url: 'https://play.google.com/store/apps/details?id=com.tomoliphant.gamigamiorigami',
+        // The referrer tags installs from here in Play Console › Acquisition (source "website").
+        url: 'https://play.google.com/store/apps/details?id=com.tomoliphant.gamigamiorigami&referrer=utm_source%3Dwebsite%26utm_medium%3Dstore_button',
         live: false,
         beta: '', // e.g. 'https://play.google.com/apps/testing/com.tomoliphant.gamigamiorigami'
       },
     };
+
+    /*
+     * App Store campaign link: with the team's provider token (App Store Connect › Analytics ›
+     * Acquisition › Campaigns › Generate campaign link, the number after pt=), installs from these
+     * buttons show up under the campaign "website". Empty = the plain link.
+     */
+    const APPLE_PROVIDER_TOKEN = '';
+    if (APPLE_PROVIDER_TOKEN) STORES.ios.url += `?pt=${APPLE_PROVIDER_TOKEN}&ct=website&mt=8`;
 
     const ua = navigator.userAgent;
     // iPadOS reports itself as a Mac: tell them apart by touch.
@@ -205,6 +214,7 @@
     footer nav a:hover { color: var(--accent); }
     footer .fine { width: 100%; color: var(--soft); font-size: 0.8rem; margin: 0; }
   </style>
+  <script src="stats.js" defer></script>
 </head>
 <body>
   <header>
@@ -344,6 +354,10 @@
         ? (id === 'ios' ? 'Download on the' : 'Get it on')
         : store.beta ? 'Join the beta on' : 'Coming soon to';
       if (id === platform) a.classList.add('yours');
+      // Visitor stats (stats.js): which store button was tapped, and from which row.
+      a.addEventListener('click', () => window.posthog && window.posthog.capture('store_click', {
+        store: id, live: store.live, row: a.closest('.banner') ? 'banner' : 'top',
+      }));
     }
     // Once a store is live, the banner says so instead of "Coming soon".
     const bannerLine = document.querySelector('.banner p');

@@ -1,5 +1,5 @@
 {
   "ios": { "enabled": true, "versions": ["0.354.0"] },
-  "android": { "enabled": true },
+  "android": { "enabled": false },
   "web": { "enabled": false }
 }

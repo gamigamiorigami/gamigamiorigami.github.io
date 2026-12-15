@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#ffd6e8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Daily Gami · GamiGami Origami</title>
+    <meta name="description" content="One origami a day, the same for everyone. Fold it, then share your score!" />
+    <meta property="og:title" content="Daily Gami · GamiGami Origami" />
+    <meta property="og:description" content="One origami a day, the same for everyone. Fold it, then share your score!" />
+    <meta property="og:image" content="https://gamigamiorigami.github.io/img/og.jpg" />
+    <meta property="og:url" content="https://gamigamiorigami.github.io/daily/" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕊️</text></svg>" />
+    <!-- The game's fonts are bundled (public/fonts/, npm run fonts): nothing loads from the web. -->
+    <link href="/daily/fonts/fonts.css" rel="stylesheet" />
+    <script type="module" crossorigin src="/daily/assets/index-D3SqO1lj.js"></script>
+    <link rel="modulepreload" crossorigin href="/daily/assets/storybook-D4qIs0XG.js">
+    <link rel="modulepreload" crossorigin href="/daily/assets/dist-Dohoh47q.js">
+    <link rel="modulepreload" crossorigin href="/daily/assets/consent-status.enum-CdMsqkrY.js">
+    <link rel="modulepreload" crossorigin href="/daily/assets/definitions-DlpntO5o.js">
+    <link rel="stylesheet" crossorigin href="/daily/assets/index-Cu8qFxQB.css">
+      <script src="/stats.js" defer></script>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage"></div>
+      <div id="world"></div>
+      <div id="ui"></div>
+      <!-- Toasts and a fold's flying stars (main.ts): out of #ui, so the HUD's redraws can't wipe them. -->
+      <div id="fx"></div>
+    </div>
+    <!-- 🔄 The safety-net refresh's cover (game/refresh.ts): fades in before the reload, and is
+         there from the first paint after it (the script below), until the map is drawn again. Its
+         background is the title's / folding table's (#app in styles.css, default colors); the iOS
+         app draws the same picture natively (FreshViewPlugin.makeCover): keep the two in step. -->
+    <div id="refresh-cover" hidden style="position:fixed;inset:0;z-index:2147483647;background:radial-gradient(rgba(122,76,194,0.12) 1.5px,transparent 1.6px) 0 0/26px 26px,radial-gradient(circle at 20% 15%,#fff4c9 0 12%,transparent 13%),radial-gradient(circle at 85% 80%,#d9f3ff 0 14%,transparent 15%),radial-gradient(circle at 75% 20%,#e8dcff 0 9%,transparent 10%),linear-gradient(160deg,#ffe2ef 0%,#ffeedd 45%,#e3f1ff 100%);overflow:hidden;touch-action:none">
+      <div class="rc-crane rc-a"><div class="rc-bob"><svg viewBox="0 0 100 60" width="100%" height="100%"><g stroke="#3b2554" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path class="rc-wing" d="M47 30 L59 29 L48 5 Z" fill="var(--dark)"/><path d="M44 32 L10 17 L40 37 Z" fill="var(--light)"/><path d="M36 33 L52 28 L67 33 L50 40 Z" fill="var(--main)"/><path d="M60 32 L84 9 L66 35 Z" fill="var(--light)"/><path d="M84 9 L96 14 L86 15 Z" fill="var(--main)"/><path class="rc-wing" d="M42 31 L57 30 L30 2 Z" fill="var(--pale)"/></g></svg></div></div>
+      <div class="rc-crane rc-b"><div class="rc-bob"><svg viewBox="0 0 100 60" width="100%" height="100%"><g stroke="#3b2554" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path class="rc-wing" d="M47 30 L59 29 L48 5 Z" fill="var(--dark)"/><path d="M44 32 L10 17 L40 37 Z" fill="var(--light)"/><path d="M36 33 L52 28 L67 33 L50 40 Z" fill="var(--main)"/><path d="M60 32 L84 9 L66 35 Z" fill="var(--light)"/><path d="M84 9 L96 14 L86 15 Z" fill="var(--main)"/><path class="rc-wing" d="M42 31 L57 30 L30 2 Z" fill="var(--pale)"/></g></svg></div></div>
+      <style>#refresh-cover[hidden]{display:none!important}.rc-crane{animation:linear infinite rc-fly;position:absolute;left:0}.rc-a{--main:#ff6fae;--light:#ff8fc0;--pale:#ffd6e8;--dark:#e0559a;width:150px;height:90px;animation-duration:5s;animation-delay:-2.6s;top:34%}.rc-b{--main:#b07cff;--light:#c7a3ff;--pale:#ebdcff;--dark:#8d5be0;width:105px;height:63px;animation-duration:6.5s;animation-delay:-2s;top:54%}.rc-b .rc-bob,.rc-b .rc-wing{animation-delay:-.25s}@keyframes rc-fly{0%{transform:translate(-170px)}to{transform:translate(calc(100vw + 20px))}}.rc-bob{width:100%;height:100%;animation:.6s ease-in-out infinite rc-bob}@keyframes rc-bob{0%,to{transform:translateY(0)}50%{transform:translateY(-7px)}}.rc-wing{transform-box:view-box;transform-origin:50px 30px;animation:.6s ease-in-out infinite rc-flap}@keyframes rc-flap{0%,to{transform:scaleY(1)}50%{transform:scaleY(-.55)}}</style>
+    </div>
+    <script>
+      // The cranes' phase comes from the wall clock, not from when this cover appeared: the old
+      // page's cover, the app's native one (FreshViewPlugin.makeCover, the same sums) and the new
+      // page's cover then show the cranes at the same spot, so a fresh web view's handoffs don't
+      // send them back to the start (on iPad it looked like the loading screen playing twice).
+      // Call before showing the cover (an animation's delay counts from when it starts).
+      window.gamiCoverClock = function () {
+        var now = Date.now() / 1000;
+        var phase = function (start, period) { return -((now + start) % period) + 's'; };
+        var cover = document.getElementById('refresh-cover');
+        [['.rc-a', 2.6, 5, 0], ['.rc-b', 2, 6.5, 0.25]].forEach(function (c) {
+          var crane = cover.querySelector(c[0]);
+          crane.style.animationDelay = phase(c[1], c[2]);
+          crane.querySelectorAll('.rc-bob, .rc-wing').forEach(function (el) { el.style.animationDelay = phase(c[3], 0.6); });
+        });
+      };
+      try {
+        if (sessionStorage.getItem('gamigami.refresh') || localStorage.getItem('gamigami.refresh')) {
+          window.gamiCoverClock();
+          document.getElementById('refresh-cover').hidden = false;
+        }
+      } catch (e) {}
+    </script>
+  </body>
+</html>

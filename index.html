@@ -124,6 +124,33 @@
     .pitch { color: var(--soft); max-width: 34em; margin: 6px auto; }
     .pitch[lang="ja"] { font-size: 0.95rem; }
 
+    /* 📅 Today's Daily Gami, under the intro. */
+    .daily-card {
+      display: flex; align-items: center; gap: 16px; max-width: 720px; margin: 22px auto 0;
+      padding: 16px 20px; border-radius: 24px; text-decoration: none; color: var(--ink);
+      background: var(--card); border: 2px solid var(--line);
+      box-shadow: 0 10px 30px rgba(80, 40, 120, 0.12); transition: transform 0.12s;
+    }
+    .daily-card:hover { transform: translateY(-2px); }
+    .daily-pic {
+      flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 20px;
+      background: linear-gradient(160deg, #ffe2ef, #e3f1ff); font-size: 2.4rem;
+    }
+    .daily-pic img { width: 62px; height: 62px; }
+    .daily-text { flex: 1; min-width: 0; line-height: 1.35; }
+    .daily-text small { display: block; color: var(--accent); font: 800 0.85rem/1.2 var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
+    .daily-text b { display: block; font: 800 1.35rem/1.2 var(--display); margin: 2px 0 4px; }
+    .daily-text b .ja { font-size: 0.8em; color: var(--soft); margin-inline-start: 6px; }
+    .daily-text > span { color: var(--soft); font-size: 0.95rem; }
+    .daily-go {
+      flex: none; padding: 10px 18px; border-radius: 999px; background: var(--pink); color: #fff;
+      font: 800 1.05rem/1 var(--display); box-shadow: 0 4px 0 #d94d8c;
+    }
+    @media (max-width: 520px) {
+      .daily-card { flex-wrap: wrap; }
+      .daily-go { width: 100%; text-align: center; }
+    }
+
     /* Store buttons: always side by side; on a narrow screen they shrink instead of stacking. */
     .stores { display: flex; justify-content: center; gap: clamp(8px, 3vw, 14px); margin: 22px 0 4px; }
     .store {
@@ -257,6 +284,17 @@
       <p class="platforms">iPhone · iPad · Android · Free to play</p>
     </div>
 
+    <!-- 📅 Today's Daily Gami: filled in from daily/schedule.json (the game's daily build writes it). -->
+    <a class="daily-card" id="daily-card" href="daily/">
+      <span class="daily-pic" id="daily-pic" aria-hidden="true">📅</span>
+      <span class="daily-text">
+        <small id="daily-num">Daily Gami</small>
+        <b id="daily-name">Today's origami</b>
+        <span>One origami a day, the same for everyone. Fold it right here in your browser!</span>
+      </span>
+      <span class="daily-go">Play ›</span>
+    </a>
+
     <section id="watch">
       <p class="kicker">See it fold</p>
       <h2>Every crease is yours</h2>
@@ -385,6 +423,35 @@
         store: id, live: store.live, row: a.closest('.banner') ? 'banner' : 'top',
       }));
     }
+    // 📅 Today's Daily Gami: its number (the visitor's own calendar day, from #1 on its start) and origami.
+    fetch('daily/schedule.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((sch) => {
+        const [y, m, d] = sch.start.split('-').map(Number);
+        const now = new Date();
+        const n = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 86400000) + 1;
+        if (n < 1) return;
+        document.getElementById('daily-num').textContent = `Today's Daily Gami #${n}`;
+        const model = sch.models[sch.days[n - 1]];
+        if (!model) return; // past the schedule: the card still says "Today's origami"
+        const name = document.getElementById('daily-name');
+        name.textContent = model.name;
+        if (model.ja) {
+          const ja = document.createElement('span');
+          ja.className = 'ja';
+          ja.lang = 'ja';
+          ja.textContent = model.ja;
+          name.append(ja);
+        }
+        const pic = document.getElementById('daily-pic');
+        const img = new Image();
+        img.src = `daily/icons/${model.id}.svg`;
+        img.alt = '';
+        img.onload = () => pic.replaceChildren(img);
+      })
+      .catch(() => {});
+    document.getElementById('daily-card').addEventListener('click', () => window.posthog && window.posthog.capture('daily_card_click', {}));
+
     // Once a store is live, the banner says so instead of "Coming soon".
     const bannerLine = document.querySelector('.banner p');
     if (STORES.ios.live && STORES.android.live) bannerLine.textContent = 'Free on iPhone, iPad and Android.';

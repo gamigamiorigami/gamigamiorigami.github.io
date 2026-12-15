@@ -178,6 +178,15 @@
     .feature h3 { font-size: clamp(1.05rem, 3vw, 1.2rem); line-height: 1.2; margin: 16px 0 4px; }
     .feature p { color: var(--soft); font-size: 0.95rem; line-height: 1.5; margin: 0; }
 
+    /* Paper parade: two looping spins, side by side (stacked on a phone). */
+    .parade { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 2.5vw, 24px); margin-top: 32px; }
+    @media (max-width: 640px) { .parade { grid-template-columns: 1fr; } }
+    .parade video {
+      display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+      border-radius: clamp(18px, 3vw, 28px); border: 2px solid var(--line);
+      box-shadow: 0 14px 30px rgba(80, 40, 120, 0.18); background: var(--card);
+    }
+
     /* Closing banner: the Cloud World. */
     .banner {
       display: grid; grid-template-columns: 1.5fr 1fr; align-items: center;
@@ -285,6 +294,18 @@
       </div>
     </section>
 
+    <section id="papers">
+      <p class="kicker">Pick your paper</p>
+      <h2>Any model, any paper</h2>
+      <p class="lede">Collect patterns, colors and shiny finishes, then fold your favorite models in any of them.</p>
+      <div class="parade">
+        <video src="video/swan-spin.mp4" poster="video/swan-spin.jpg" width="960" height="640" autoplay muted loop playsinline preload="metadata"
+          aria-label="A paper swan spinning, changing to a new paper every half turn"></video>
+        <video src="video/hat-spin.mp4" poster="video/hat-spin.jpg" width="960" height="640" autoplay muted loop playsinline preload="metadata"
+          aria-label="A paper hat spinning, changing to a new paper every half turn"></video>
+      </div>
+    </section>
+
     <div class="banner">
       <div class="banner-art" role="img" aria-label="A twin under a red torii gate in the Cloud World, below a big rainbow"></div>
       <div class="cta">
@@ -337,6 +358,17 @@
     }
     showVideo();
     portrait.addEventListener('change', showVideo);
+    // The paper parade loops only while it's on screen, and stays still for reduced motion.
+    const loops = document.querySelectorAll('.parade video');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      loops.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    } else if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+      }));
+      loops.forEach((v) => seen.observe(v));
+    }
+
     // Both rows of store buttons (under the intro and in the closing banner).
     for (const a of document.querySelectorAll('.store')) {
       const id = a.dataset.store;

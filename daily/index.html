@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="daily">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#ffd6e8" />
+    <meta name="theme-color" content="#ffd6e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1e1730" media="(prefers-color-scheme: dark)" />
+    <style>@media (prefers-color-scheme: dark) { html, body { background: #1e1730; } }</style>
     <!-- Light only: browsers that darken pages themselves (Chrome's auto-dark, dark-mode settings /
          extensions) leave it alone; the game has no dark theme and its purple text vanished. -->
     <meta name="color-scheme" content="light dark" />
@@ -18,7 +20,7 @@
     <link rel="apple-touch-icon" href="/icon.png" />
     <!-- The game's fonts are bundled (public/fonts/, npm run fonts): nothing loads from the web. -->
     <link href="/daily/fonts/fonts.css" rel="stylesheet" />
-    <script type="module" crossorigin src="/daily/assets/index-omAa2mzz.js"></script>
+    <script type="module" crossorigin src="/daily/assets/index-DdUP4-FR.js"></script>
     <link rel="modulepreload" crossorigin href="/daily/assets/storybook-CVH5GpfS.js">
     <link rel="modulepreload" crossorigin href="/daily/assets/dist-Dohoh47q.js">
     <link rel="modulepreload" crossorigin href="/daily/assets/consent-status.enum-CdMsqkrY.js">

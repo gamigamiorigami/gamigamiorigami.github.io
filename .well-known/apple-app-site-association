@@ -2,10 +2,24 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["VC3UP5CXXM.com.tomoliphant.gamigamiorigami"],
+        "appIDs": [
+          "VC3UP5CXXM.com.tomoliphant.gamigamiorigami"
+        ],
         "components": [
-          { "/": "/daily", "comment": "The Daily Gami opens in the app (builds with it)" },
-          { "/": "/daily/*" }
+          {
+            "/": "/daily",
+            "comment": "The Daily Gami opens in the app (builds with it)"
+          },
+          {
+            "/": "/daily/*"
+          },
+          {
+            "/": "/events",
+            "comment": "Event links (the stores' in-app event cards) open the app's Events panel"
+          },
+          {
+            "/": "/events/*"
+          }
         ]
       }
     ]

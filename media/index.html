@@ -50,12 +50,19 @@
     }
     .btn:hover { background: #3b2554; }
 
-    /* Screenshots: six across on a wide screen, three or two on narrower ones. */
-    .shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 22px; }
-    @media (max-width: 960px) { .shots { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 560px) { .shots { grid-template-columns: repeat(2, 1fr); } }
-    /* Landscape sets: three across, two on narrower screens, one on a phone. */
+    /* Screenshots: the key art (.hero) big first, then the six shots. Wide screen: five across, the
+       hero two columns by two rows beside three by two shots; narrower: two across, the hero on its
+       own row. */
+    .shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 22px; }
+    .shot.hero { grid-column: span 2; grid-row: span 2; align-self: start; }
+    @media (max-width: 960px) {
+      .shots { grid-template-columns: repeat(2, 1fr); }
+      .shot.hero { grid-row: auto; }
+      .shots:not(.land) .shot.hero img { max-width: 420px; margin: 0 auto; }
+    }
+    /* Landscape sets: the hero across the whole row, then three across, two on narrower screens, one on a phone. */
     .shots.land { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .shots.land .shot.hero { grid-column: 1 / -1; grid-row: auto; }
     @media (max-width: 960px) { .shots.land { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .shots.land { grid-template-columns: 1fr; } }
     .shot { margin: 0; text-align: center; }
@@ -100,9 +107,9 @@
 
     <section id="screenshots">
       <h2>Screenshots</h2>
-      <p class="note">Captured from the game. Pick a size; tap a picture for the full-resolution PNG.</p>
+      <p class="note">The key art, then shots captured from the game. Pick a size; tap a picture for the full-resolution PNG.</p>
       <div class="tabs" role="tablist" id="shot-tabs"></div>
-      <div class="actions"><a class="btn" id="zip" download>⤓ Download all six (ZIP)</a></div>
+      <div class="actions"><a class="btn" id="zip" download>⤓ Download all (ZIP)</a></div>
       <div class="shots" id="shots"></div>
     </section>
 
@@ -133,6 +140,7 @@
       { id: 'android', name: 'Android phone', size: '1080 × 2160' },
     ];
     const SHOTS = [
+      { file: '00-hero', hero: true, title: 'GamiGami Origami', text: 'Ori and Kami with a paper crane in Blossom Meadow: Fold. Collect. Explore.' },
       { file: '01-fold', title: 'Fold step by step', text: 'A paper crane mid-fold in cherry-blossom paper.' },
       { file: '02-finale', title: 'Watch it come alive', text: 'A finished swan puffed up into 3D.' },
       { file: '03-bunny', title: 'Wear your folds', text: 'Kami in a folded rabbit mask.' },
@@ -188,11 +196,11 @@
       const size = SIZES.find((s) => s.id === id);
       shotList.classList.toggle('land', !!size.land);
       zip.href = `gamigami-origami-screenshots-${id}.zip`;
-      zip.textContent = `⤓ Download all six, ${size.name} (ZIP)`;
+      zip.textContent = `⤓ Download all ${SHOTS.length}, ${size.name} (ZIP)`;
       shotList.replaceChildren(...SHOTS.map((s) => {
         const full = `${id}/${s.file}.png`;
         const [w, h] = size.size.split(' × ');
-        return el('figure', { className: 'shot' },
+        return el('figure', { className: s.hero ? 'shot hero' : 'shot' },
           el('a', { className: 'pic', href: full, target: '_blank', rel: 'noopener' },
             el('img', { src: `${id}/preview/${s.file}.jpg`, alt: `${s.title}: ${s.text}`, width: size.land ? 1200 : 720, height: Math.round((size.land ? 1200 : 720) * h / w), loading: 'lazy' })),
           el('figcaption', {}, el('b', {}, s.title), s.text + ' ', el('a', { href: full, download: `gamigami-origami-${id}-${s.file}.png` }, 'PNG')));
